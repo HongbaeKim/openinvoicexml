@@ -14,7 +14,7 @@ The Prototype Fund-supported development scope (Phases 1–5) completes by end o
 | WP2 – XML Engine & Validation          | Weeks 5–8   | XRechnung generation + local validation                             | 26-07-2026 | Done    |
 | WP3 – Legal Compliance & Test Fixtures | Weeks 9–12  | VAT scenarios, invoice types, fixture validation                    | 23-08-2026 | Done    |
 | WP4 – Hybrid PDF/A-3 Export            | Weeks 13–16 | Hybrid export + profile support                                     | 20-09-2026 | Done    |
-| WP5 – Stabilization & Release Prep     | Weeks 17–26 | Testing, documentation, hardening, release prep                     | 29-11-2026 | Ongoing |
+| WP5 – Stabilization & Release Prep     | Weeks 17–26 | Testing, documentation, hardening, release prep                     | 29-11-2026 | Done |
 
 ---
 
@@ -57,7 +57,7 @@ across 40+ scenarios.
 - **Week 16:** Reach 40+ validated scenarios; test edge cases (long descriptions, umlauts, 50+
   line items); structured compliance-error diagnostics. Tag v0.4.0.
 
-## Phase 5 – Stabilization & Release Prep (Weeks 17–26, in progress)
+## Phase 5 – Stabilization & Release Prep (Weeks 17–26, done)
 
 **Deliverable:** Production-ready open-source prototype.
 
