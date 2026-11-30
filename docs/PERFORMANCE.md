@@ -14,8 +14,10 @@ manual checks, not part of CI.
 | RAM       | 4 GB                                |
 | Date      | 2026-10-14                          |
 
-Numbers are for this (modest, shared-VM-class) machine. Treat them as an order-of-magnitude
-reference, not a guarantee; re-run `make benchmark` on your own hardware.
+All numbers on this page were measured on Node.js v20.19.6, before the minimum moved to 22.13.0;
+they have not been re-measured on Node.js 22 or 24. Numbers are for this (modest, shared-VM-class)
+machine. Treat them as an order-of-magnitude reference, not a guarantee; re-run `make benchmark`
+on your own hardware.
 
 ## Methodology
 

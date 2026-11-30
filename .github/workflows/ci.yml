@@ -21,6 +21,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    # The oldest supported version (package.json engines), the latest Node.js 22
+    # and the latest Node.js 24. fail-fast off, so one version's failure does not
+    # hide the result of the others.
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["22.13.0", "22", "24"]
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,7 +36,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: ${{ matrix.node-version }}
           cache: "npm"
 
       # Install exact dependencies from package-lock.json.

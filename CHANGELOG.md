@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.0] - 2026-11-30
+
+### Changed
+
+- **Breaking:** the minimum Node.js version is now 22.13.0 (`engines`: `>=22.13.0`); Node.js 20 is no longer
+  supported (end of life since April 2026). CI tests Node.js 22.13.0, the latest 22 and the latest 24. See
+  `docs/VERSIONING.md`: raising the minimum Node.js version is a breaking change, so it lands in v1.0.0.
+
 ## [0.6.0] - 2026-11-22
 
 ### Added

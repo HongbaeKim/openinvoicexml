@@ -6,9 +6,10 @@ Local setup, tooling, and how to propose changes for `openinvoicexml`.
 
 ## Local Setup
 
-Prerequisites: Node.js ≥ 20.0.0, npm, git. The full path below also needs `make`, `curl`, `unzip`,
-`tar` and `bash`; Java is optional, because the setup scripts download a portable JRE into
-`tools/jre/` when no `java` is on your `PATH`.
+Prerequisites: Node.js ≥ 22.13.0 (CI tests 22.13.0, the latest 22 and the latest 24), npm, git.
+The full path below also needs `make`, `curl`, `unzip`, `tar` and `bash`; Java is optional,
+because the setup scripts download a portable JRE into `tools/jre/` when no `java` is on your
+`PATH`.
 
 There are two ways to set up, depending on what you are changing.
 

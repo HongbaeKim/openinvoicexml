@@ -18,6 +18,10 @@ updates:
           - "patch"
     ignore:
       - dependency-name: "@cantoo/pdf-lib"
+      # Types match the minimum Node.js version in package.json engines (22).
+      - dependency-name: "@types/node"
+        update-types:
+          - "version-update:semver-major"
       - dependency-name: "vitest"
         update-types:
           - "version-update:semver-major"
