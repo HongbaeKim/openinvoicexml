@@ -11,6 +11,8 @@ set -euo pipefail
 
 # go to the root
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+# shellcheck source=scripts/download.sh
+source scripts/download.sh
 
 # veraPDF/veraPDF-apps — the CLI validator program. Ships as an IzPack GUI installer (not a
 # plain runnable jar the way KoSIT's validator is), so installing it headlessly means feeding
@@ -38,10 +40,6 @@ if [ -x "tools/jre/bin/java" ]; then
 elif command -v java >/dev/null 2>&1; then
   JAVA_BIN="$(command -v java)"
   echo "No portable JRE at tools/jre/ yet — using java on PATH: $JAVA_BIN"
-# -s (Silent)
-# -L (follow redirects)
-# -o (save to this filename)
-
 # -x (Extract)
 # -z (It is gzip comtressed)
 # -f (Use this file)
@@ -50,7 +48,7 @@ elif command -v java >/dev/null 2>&1; then
 else
   echo "No java on PATH and no portable JRE yet — downloading one (no root required)..."
   mkdir -p tools/jre
-  curl -sL -o /tmp/verapdf-jre.tar.gz "$JRE_URL"
+  download_archive "$JRE_URL" /tmp/verapdf-jre.tar.gz
   tar -xzf /tmp/verapdf-jre.tar.gz -C tools/jre --strip-components=1
   rm -f /tmp/verapdf-jre.tar.gz
   JAVA_BIN="$(pwd)/tools/jre/bin/java"
@@ -58,7 +56,7 @@ else
 fi
 
 echo "Downloading veraPDF ${VERAPDF_VERSION} installer..."
-curl -sL -o /tmp/verapdf-installer.zip "$VERAPDF_INSTALLER_URL"
+download_archive "$VERAPDF_INSTALLER_URL" /tmp/verapdf-installer.zip
 
 rm -rf /tmp/verapdf-installer-extracted
 # -o (overwrite files)

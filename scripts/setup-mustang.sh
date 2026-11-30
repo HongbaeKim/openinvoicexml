@@ -7,6 +7,8 @@ set -euo pipefail
 
 # go to the root
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+# shellcheck source=scripts/download.sh
+source scripts/download.sh
 
 # ZUGFeRD/mustangproject — an independent, third-party e-invoicing CLI (extract/validate/combine)
 # used here as a second opinion alongside KoSIT and veraPDF. GitHub Releases tags this jar's
@@ -22,7 +24,7 @@ JRE_URL="https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17
 mkdir -p tools/mustang
 
 echo "Downloading Mustang CLI ${MUSTANG_VERSION}..."
-curl -sL -o tools/mustang/mustang-cli.jar "$MUSTANG_JAR_URL"
+download_archive "$MUSTANG_JAR_URL" tools/mustang/mustang-cli.jar
 
 # Prefer a JRE this project already pinned (e.g. from a prior `make kosit-setup` or
 # `make verapdf-setup`) over an arbitrary system java, same defensive check setup-verapdf.sh
@@ -34,7 +36,7 @@ elif command -v java >/dev/null 2>&1; then
 else
   echo "No java on PATH and no portable JRE yet — downloading one (no root required)..."
   mkdir -p tools/jre
-  curl -sL -o /tmp/mustang-jre.tar.gz "$JRE_URL"
+  download_archive "$JRE_URL" /tmp/mustang-jre.tar.gz
   tar -xzf /tmp/mustang-jre.tar.gz -C tools/jre --strip-components=1
   rm -f /tmp/mustang-jre.tar.gz
   echo "Portable JRE installed at tools/jre/bin/java"

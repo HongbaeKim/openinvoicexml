@@ -10,6 +10,8 @@ set -euo pipefail
 
 # go to the root
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+# shellcheck source=scripts/download.sh
+source scripts/download.sh
 
 # component | What it is | Analogy
 # JRE | Runs Java programs | oven
@@ -35,14 +37,11 @@ JRE_URL="https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17
 mkdir -p tools/kosit
 
 echo "Downloading KoSIT validator ${VALIDATOR_VERSION}..."
-# -s Slient mode
-# -L Follow redirects
-# -o Output file
-# save it as tools/kosit/validator.jar
-curl -sL -o tools/kosit/validator.jar "$VALIDATOR_JAR_URL"
+# save it as tools/kosit/validator.jar (download_archive: scripts/download.sh)
+download_archive "$VALIDATOR_JAR_URL" tools/kosit/validator.jar
 
 echo "Downloading XRechnung validator configuration (${CONFIG_TAG})..."
-curl -sL -o /tmp/kosit-config.zip "$CONFIG_ZIP_URL"
+download_archive "$CONFIG_ZIP_URL" /tmp/kosit-config.zip
 # -f Force deletion without asking
 # Delete previous configuration
 rm -rf tools/kosit/config
@@ -60,7 +59,7 @@ if command -v java >/dev/null 2>&1; then
 else
   echo "No java on PATH — downloading a portable JRE (no root required)..."
   mkdir -p tools/jre
-  curl -sL -o /tmp/kosit-jre.tar.gz "$JRE_URL"
+  download_archive "$JRE_URL" /tmp/kosit-jre.tar.gz
   # - -x — extract (as opposed to creating an archive)
   # - -z — the archive is gzip-compressed (.tar.gz), so decompress first
   # - -f /tmp/kosit-jre.tar.gz — the file to extract from

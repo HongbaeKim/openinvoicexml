@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- Validator setup (`make kosit-setup`, `make verapdf-setup`, `make mustang-setup`): a failed or broken download now
+  stops the setup with an error naming the URL, instead of saving an HTTP error page as the jar or archive and
+  failing later in the tests. Downloads retry transient errors (timeouts, 429, 5xx) up to 3 times, and every jar,
+  zip and tar.gz is checked before it replaces an existing file (`scripts/download.sh`). Validator versions are
+  unchanged. Contributor and CI tooling only; the npm package is not affected.
+
 ## [1.0.0] - 2026-11-30
 
 ### Changed
